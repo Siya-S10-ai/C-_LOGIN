@@ -1,0 +1,72 @@
+@page
+@model C__LOGIN.Pages.Dashboard.IndexModel
+@{
+    ViewData["Title"] = "Security dashboard";
+}
+
+<section class="dashboard-shell">
+    <header class="dashboard-hero">
+        <div>
+            <p class="eyebrow">Authenticated</p>
+            <h1>Hello, @User.Identity?.Name</h1>
+            <p>Only authenticated users can read this page. Use it to inspect the in-memory directory and the audit log.</p>
+        </div>
+        <form method="post" asp-page="/Account/Logout" class="logout-form">
+            <button type="submit" class="ghost-btn">Sign out</button>
+        </form>
+    </header>
+
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        <div class="banner success">@Model.StatusMessage</div>
+    }
+
+    <div class="dashboard-grid">
+        <article class="card glass">
+            <h2>Demo accounts</h2>
+            <p>Use any of these credentials from the login screen.</p>
+            <div class="account-grid">
+                @foreach (var user in Model.KnownUsers)
+                {
+                    <div class="account-chip">
+                        <h3>@user.DisplayName</h3>
+                        <p>@user.Username</p>
+                        <span class="role-tag">@user.Role</span>
+                    </div>
+                }
+            </div>
+        </article>
+
+        <article class="card glass">
+            <h2>Recent attempts</h2>
+            @if (Model.RecentAttempts.Count == 0)
+            {
+                <p class="muted">No activity yet.</p>
+            }
+            else
+            {
+                <table class="audit-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Outcome</th>
+                            <th>Message</th>
+                            <th>When</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var attempt in Model.RecentAttempts)
+                        {
+                            <tr class="@(attempt.IsSuccessful ? "success-row" : "error-row")">
+                                <td>@attempt.Username</td>
+                                <td>@(attempt.IsSuccessful ? "Success" : "Failed")</td>
+                                <td>@attempt.Message</td>
+                                <td>@attempt.Timestamp.ToLocalTime().ToString("g")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </article>
+    </div>
+</section>
