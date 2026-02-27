@@ -1,0 +1,81 @@
+@page
+@model C__LOGIN.Pages.IndexModel
+@{
+    ViewData["Title"] = "Secure Login Lab";
+}
+
+<section class="login-shell">
+    <div class="login-card glass">
+        <header class="card-header">
+            <p class="eyebrow">Assessment: Authentication</p>
+            <h1>Sign in to unlock the dashboard</h1>
+            <p>Use one of the demo accounts listed on the dashboard page once you are authenticated.</p>
+        </header>
+
+        <form method="post" class="login-form">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+            {
+                <div class="banner info">@Model.StatusMessage</div>
+            }
+
+            @if (Model.IsLockedOut)
+            {
+                <div class="banner warning">
+                    Too many attempts. Wait @Model.LockoutRemaining.ToString("mm\\\\:ss") before trying again.
+                </div>
+            }
+
+            <label asp-for="Input.Username" class="form-label"></label>
+            <input asp-for="Input.Username" class="form-control" autocomplete="username" />
+            <span asp-validation-for="Input.Username" class="text-danger"></span>
+
+            <label asp-for="Input.Password" class="form-label"></label>
+            <input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+
+            @if (Model.AllowRememberMe)
+            {
+                <div class="remember-row form-check">
+                    <input asp-for="Input.RememberMe" class="form-check-input" />
+                    <label asp-for="Input.RememberMe" class="form-check-label"></label>
+                </div>
+            }
+
+            <button type="submit" class="cta-btn">Log in securely</button>
+        </form>
+
+        <footer class="card-footer">
+            <p>Lockout after <strong>@Model.Security.MaxFailedAttempts</strong> failed attempts, stays locked for <strong>@Model.Security.LockoutMinutes</strong> minutes, and the counter resets after <strong>@Model.Security.AttemptWindowMinutes</strong> minutes.</p>
+            <p class="muted">Passwords stay hashed using PBKDF2 + 100k iterations.</p>
+        </footer>
+    </div>
+
+    <div class="login-side-panel">
+        <article class="security-tip">
+            <h2>Security checklist</h2>
+            <ul>
+                <li>Validate both fields server-side with data annotations.</li>
+                <li>Hash + salt every password using PBKDF2.</li>
+                <li>Issue encrypted cookies only after successful claims creation.</li>
+                <li>Throttle brute-force attacks with the lockout service.</li>
+            </ul>
+        </article>
+
+        <article class="security-tip">
+            <h2>How to test</h2>
+            <ol>
+                <li>Use <strong>mentor@umuzi.com</strong> / <strong>SecureMentor!42</strong>.</li>
+                <li>Retry with invalid passwords to trigger the lockout.</li>
+                <li>Observe audit entries on the dashboard.</li>
+            </ol>
+        </article>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+
