@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("C#_LOGIN")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+08a7344bdbbb20ed2b5091ba8299aa1298122905")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7691aa4e5c4a88db91121ee14b07c36c21237b5f")]
 [assembly: System.Reflection.AssemblyProductAttribute("C#_LOGIN")]
 [assembly: System.Reflection.AssemblyTitleAttribute("C#_LOGIN")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

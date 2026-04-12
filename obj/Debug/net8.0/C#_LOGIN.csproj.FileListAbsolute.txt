@@ -26,3 +26,4 @@ C:\Users\Thandiwe\Desktop\Software Development 2025-26\Couresa - Umuzi\C#_LOGIN\
 C:\Users\Thandiwe\Desktop\Software Development 2025-26\Couresa - Umuzi\C#_LOGIN\obj\Debug\net8.0\C#_LOGIN.pdb
 C:\Users\Thandiwe\Desktop\Software Development 2025-26\Couresa - Umuzi\C#_LOGIN\obj\Debug\net8.0\C#_LOGIN.genruntimeconfig.cache
 C:\Users\Thandiwe\Desktop\Software Development 2025-26\Couresa - Umuzi\C#_LOGIN\obj\Debug\net8.0\ref\C#_LOGIN.dll
+C:\Users\Thandiwe\Desktop\Software Development 2025-26\Couresa - Umuzi\C#_LOGIN\obj\Debug\net8.0\C#_LOGIN.sourcelink.json
